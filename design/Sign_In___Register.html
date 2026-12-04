@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — LabourConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1c36ccc2c94f1082===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#406840',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEECB9',
+        'light-on-secondary-container': '#284F2A',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#9A3412',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#A5D2A2',
+        'dark-on-secondary': '#113816',
+        'dark-secondary-container': '#284F2A',
+        'dark-on-secondary-container': '#94C091',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FDBA74',
+        'dark-on-warning': '#431407',
+        'dark-warning-container': '#7C2D12',
+        'dark-on-warning-container': '#FFEDD5',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">LabourConnect</span>
+        </a>
+        <a href="../landing/Landing.html" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to home</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-gutter-xl">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <!-- Mode Switcher -->
+        <div class="grid grid-cols-2 p-1 rounded bg-light-surface-container-low border border-light-outline-variant" role="tablist">
+          <button id="tab-signin" type="button" role="tab" aria-selected="true" onclick="setAuthMode(&#39;signin&#39;)" class="py-2 rounded font-label text-label-lg bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change">
+            Sign in
+          </button>
+          <button id="tab-register" type="button" role="tab" aria-selected="false" onclick="setAuthMode(&#39;register&#39;)" class="py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            Create account
+          </button>
+        </div>
+
+        <div>
+          <h1 id="auth-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Sign in to LabourConnect</h1>
+          <p id="auth-subtext" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">Use your registered mobile number to continue.</p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Continue as</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="role-labourer" type="button" onclick="setRole(&#39;labourer&#39;)" class="p-3 rounded border-2 border-light-primary bg-light-surface-container-low text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">engineering</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Labourer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Find local work</span>
+            </button>
+            <button id="role-employer" type="button" onclick="setRole(&#39;employer&#39;)" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-left flex flex-col gap-1 hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">agriculture</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Employer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Post jobs &amp; hire</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-gutter-md">
+          <div id="name-field" class="hidden">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+              <input type="text" id="input-name" placeholder="e.g. Ramesh Kulkarni" class="w-full px-gutter-md py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mobile number</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">call</span>
+              <input type="tel" id="input-phone" required value="+91 98234 56789" inputmode="numeric" class="w-full pl-10 pr-gutter-md py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password or 6-digit PIN</span>
+              <button type="button" onclick="alert(&#39;Recovery SMS sent to your registered mobile number.&#39;)" class="font-label text-label-sm text-light-primary hover:underline">Forgot PIN?</button>
+            </div>
+            <input type="password" id="input-password" required value="123456" class="w-full px-gutter-md py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span id="submit-label" data-design-text-token="label-lg">Sign in as Labourer</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant font-label text-label-sm">
+          <span>Platform operator?</span>
+          <a href="../admin-console/AdminConsole.html" class="font-label text-label-md text-light-primary hover:underline">Open Admin Console →</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentMode = 'signin';
+    let currentRole = 'labourer';
+
+    function setAuthMode(mode) {
+      currentMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('name-field').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-heading').textContent = isReg ? 'Create your account' : 'Sign in to LabourConnect';
+      document.getElementById('auth-subtext').textContent = isReg ? 'No email needed—register with your mobile number.' : 'Use your registered mobile number to continue.';
+      document.getElementById('tab-signin').className = isReg ? 'py-2 rounded font-label text-label-lg text-light-on-surface-variant' : 'py-2 rounded font-label text-label-lg bg-light-surface-container-lowest text-light-on-surface shadow-sm';
+      document.getElementById('tab-register').className = isReg ? 'py-2 rounded font-label text-label-lg bg-light-surface-container-lowest text-light-on-surface shadow-sm' : 'py-2 rounded font-label text-label-lg text-light-on-surface-variant';
+      updateSubmitLabel();
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      const labBtn = document.getElementById('role-labourer');
+      const empBtn = document.getElementById('role-employer');
+      if (role === 'labourer') {
+        labBtn.className = 'p-3 rounded border-2 border-light-primary bg-light-surface-container-low text-left flex flex-col gap-1';
+        empBtn.className = 'p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-left flex flex-col gap-1 hover:bg-light-surface-container-low';
+      } else {
+        empBtn.className = 'p-3 rounded border-2 border-light-secondary bg-light-surface-container-low text-left flex flex-col gap-1';
+        labBtn.className = 'p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-left flex flex-col gap-1 hover:bg-light-surface-container-low';
+      }
+      updateSubmitLabel();
+    }
+
+    function updateSubmitLabel() {
+      const action = currentMode === 'register' ? 'Create' : 'Sign in as';
+      const roleLabel = currentRole === 'labourer' ? 'Labourer' : 'Employer';
+      document.getElementById('submit-label').textContent = `${action} ${roleLabel} account`;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (currentRole === 'labourer') {
+        window.location.href = currentMode === 'register' ? '../labourer-profile/LabourerProfile.html' : '../find-jobs/FindJobs.html';
+      } else {
+        window.location.href = '../employer-dashboard/EmployerDashboard.html';
+      }
+    }
+
+    if (window.location.search.includes('mode=register')) setAuthMode('register');
+  </script>
+
+
+</body></html>

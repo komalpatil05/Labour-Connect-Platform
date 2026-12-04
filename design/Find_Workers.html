@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Workers — LabourConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1c36ccc2c94f1082===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#406840',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEECB9',
+        'light-on-secondary-container': '#284F2A',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#9A3412',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#A5D2A2',
+        'dark-on-secondary': '#113816',
+        'dark-secondary-container': '#284F2A',
+        'dark-on-secondary-container': '#94C091',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FDBA74',
+        'dark-on-warning': '#431407',
+        'dark-warning-container': '#7C2D12',
+        'dark-on-warning-container': '#FFEDD5',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+    <!-- Employer App Shell Header (verbatim parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../landing/Landing.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">LabourConnect</span>
+          </a>
+          <nav aria-label="Employer navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../employer-dashboard/EmployerDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Dashboard</a>
+            <a href="../find-workers/FindWorkers.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Find workers</a>
+            <a href="../applicants/Applicants.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Applicants</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../post-job/PostJob.html" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Post a job</span>
+          </a>
+          <a href="../notifications/Notifications.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm">2</span>
+          </a>
+          <a href="../find-jobs/FindJobs.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">swap_horiz</span>
+            <span>Labourer view</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Find available workers</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Only active, available worker profiles appear here. Contact unlocks after job acceptance.</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <select id="worker-skill" onchange="filterWorkers()" class="rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+            <option value="all">All skills</option>
+            <option value="Irrigation">Farm Irrigation</option>
+            <option value="Masonry">Masonry &amp; Plastering</option>
+            <option value="Logistics">Warehouse Loading</option>
+          </select>
+          <select id="worker-loc" onchange="filterWorkers()" class="rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+            <option value="all">All locations</option>
+            <option value="Nashik Taluka">Nashik Taluka</option>
+            <option value="Baramati East">Baramati East</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Worker 1 -->
+        <article data-skill="Masonry" data-loc="Baramati East" class="worker-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBv5B7hAsYg_LIvbCsaQ14HGnZhtzVhtG7hLYEAFQQCOgwwDEYv-FTDisNaC0cPQeAekgxk-VNUrwcUD8edRqEh_Nj9-wX8nqxvWVwUDz5iR7ZLJOgLZ_py5ei5ZIdOX5VTpc_D1ubgeJEdDV7UMiYKqB-8XXYzC-I_8JNx8QSOX0wM41Dqn8LVVv2lc2TlGudileamPiu7buEufnHZOhmGPv09RBrEcoCOTwH1klKhezxYfUjeFZaLwA8v" alt="Ramesh Kulkarni" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="226ed6075179ab51===../../images/worker_portrait_1.jpg">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Ramesh Kulkarni</h2>
+                <p class="font-label text-label-md text-light-secondary">Available now · Baramati East</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Masonry, Plastering, Farm Irrigation · 6 years experience</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹750 / day</span>
+            <a href="../post-job/PostJob.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Invite to job</a>
+          </div>
+        </article>
+
+        <!-- Worker 2 -->
+        <article data-skill="Irrigation" data-loc="Nashik Taluka" class="worker-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7DnZ1xYlqNN3srDULIUFD07oD3b-5_OxmUJubdqea6YxrXuasOH2V6aj-pITMXLLC6_z3mkse7rxHo1dV2Dd-vwDY3JyI68nUz0JiLfpj8LG7ZqGUEtlZvOpN8-V_8Ipb7Skq1FdPhho1oaifNRe_Gtiv76VEn8xMmuUi2-PKGtiZG__GlCg89N22oUCWEZg7LKgy-kvxaPM-fGwxrIvelFPu7wZcYk3sBxACXWSVlCLupgWAzurifAc" alt="Sunita Pawar" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="48a31a29ded7703d===../../images/worker_portrait_2.jpg">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Sunita Pawar</h2>
+                <p class="font-label text-label-md text-light-secondary">Available now · Nashik Taluka</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Farm Irrigation, Greenhouse Maintenance · 4 years experience</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹650 / day</span>
+            <a href="../post-job/PostJob.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Invite to job</a>
+          </div>
+        </article>
+
+        <!-- Worker 3 -->
+        <article data-skill="Logistics" data-loc="Nashik Taluka" class="worker-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center font-headline text-title-md text-light-on-surface">PM</div>
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Prakash More</h2>
+                <p class="font-label text-label-md text-light-secondary">Available now · Nashik Taluka</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Warehouse Loading, Carton Dispatch · 3 years experience</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹600 / day</span>
+            <a href="../post-job/PostJob.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Invite to job</a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function filterWorkers() {
+      const skill = document.getElementById('worker-skill').value;
+      const loc = document.getElementById('worker-loc').value;
+      document.querySelectorAll('.worker-card').forEach(c => {
+        const ok = (skill === 'all' || c.dataset.skill === skill) && (loc === 'all' || c.dataset.loc === loc);
+        c.classList.toggle('hidden', !ok);
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Detail — LabourConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1c36ccc2c94f1082===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#406840',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEECB9',
+        'light-on-secondary-container': '#284F2A',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#9A3412',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#7C2D12',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251918',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#ECD5D3',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FAE3E1',
+        'light-surface-container-highest': '#F4DDDB',
+        'light-on-surface': '#251918',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#3B2D2C',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AE',
+        'dark-primary': '#FFB3AE',
+        'dark-on-primary': '#68000C',
+        'dark-primary-container': '#9E2A2B',
+        'dark-on-primary-container': '#FFB9B4',
+        'dark-secondary': '#A5D2A2',
+        'dark-on-secondary': '#113816',
+        'dark-secondary-container': '#284F2A',
+        'dark-on-secondary-container': '#94C091',
+        'dark-tertiary': '#8BD2DB',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#005F67',
+        'dark-on-tertiary-container': '#8FD6DF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FDBA74',
+        'dark-on-warning': '#431407',
+        'dark-warning-container': '#7C2D12',
+        'dark-on-warning-container': '#FFEDD5',
+        'dark-background': '#1C1010',
+        'dark-on-background': '#F4DDDB',
+        'dark-surface': '#1C1010',
+        'dark-surface-dim': '#1C1010',
+        'dark-surface-bright': '#443635',
+        'dark-surface-container-lowest': '#160B0B',
+        'dark-surface-container-low': '#251918',
+        'dark-surface-container': '#291D1C',
+        'dark-surface-container-high': '#342726',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F4DDDB',
+        'dark-surface-variant': '#58413F',
+        'dark-on-surface-variant': '#DFBFBC',
+        'dark-outline': '#A78A88',
+        'dark-outline-variant': '#58413F',
+        'dark-inverse-surface': '#F4DDDB',
+        'dark-inverse-on-surface': '#3B2D2C',
+        'dark-inverse-primary': '#AB3333',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../find-jobs/FindJobs.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to open jobs</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../my-applications/MyApplications.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">My applications</a>
+          <button type="button" onclick="reportJob()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">flag</span>
+            <span>Report listing</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Main Job Specification -->
+        <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Agriculture</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Open</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">Job ID: LC-2026-104</span>
+          </div>
+
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Farm Irrigation &amp; Trenching</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">Posted by Deshmukh Farms · Nashik Taluka (4 km from your location)</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Wage &amp; basis</p>
+              <p class="font-mono text-mono-md text-light-secondary tabular-nums mt-0.5">₹650 / day</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Schedule</p>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5">Dec 5 – Dec 8</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Workers needed</p>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5">3 workers</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Shift hours</p>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5">08:00 – 17:00</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Work description</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Laying drip irrigation mainlines and clearing shallow field trenches across 2 acres. Shovels, spades, and drinking water are available on site. Wages are settled directly by the employer at the end of each workday.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Required skills</h2>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Irrigation setup</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Trench digging</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">General farm labour</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Action Panel -->
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Apply for this job</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Your profile (skills, experience, and expected wage) will be shared with Deshmukh Farms.
+          </p>
+
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary text-title-md shrink-0" aria-hidden="true">lock</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">Your phone number stays hidden until the employer accepts your application.</p>
+          </div>
+
+          <button id="apply-btn" type="button" onclick="submitApplication()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span id="apply-btn-text" data-design-text-token="label-lg">Submit application</span>
+          </button>
+
+          <div id="applied-banner" class="hidden p-3 rounded bg-light-secondary-container text-light-on-secondary-container flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-lg">Application submitted</p>
+            <p class="font-body text-body-md">Duplicate applications are prevented. Track status in My Applications.</p>
+            <a href="../my-applications/MyApplications.html" class="font-label text-label-md underline mt-1">Go to My Applications →</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function submitApplication() {
+      const btn = document.getElementById('apply-btn');
+      btn.disabled = true;
+      btn.className = 'w-full py-3 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-lg cursor-not-allowed';
+      document.getElementById('apply-btn-text').textContent = 'Applied (Submitted)';
+      document.getElementById('applied-banner').classList.remove('hidden');
+    }
+
+    function reportJob() {
+      alert('Report submitted to Admin moderation queue with Job ID LC-2026-104.');
+    }
+  </script>
+
+
+</body></html>

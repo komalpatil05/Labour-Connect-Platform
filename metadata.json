@@ -1,0 +1,6 @@
+{
+  "name": "LabourConnect",
+  "description": "Direct local labour and work matching platform for farm, construction, logistics, and household work with transparent daily wages and gated contact reveal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
