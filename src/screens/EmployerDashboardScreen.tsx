@@ -9,7 +9,7 @@ function formatWageSuffix(basis: WageBasis): string {
 }
 
 export function EmployerDashboardScreen() {
-  const { jobs, applications, navigate } = useLabourConnect();
+  const { jobs, applications, navigate, session } = useLabourConnect();
 
   const myJobs = jobs.filter((j) => j.isEmployerOwned);
   const openCount = myJobs.filter((j) => j.status === 'Open').length;
@@ -56,7 +56,7 @@ export function EmployerDashboardScreen() {
               Employer dashboard
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Deshmukh Farms · Nashik Taluka
+              {session.userName || 'Deshmukh Farms'} · Nashik Taluka
             </p>
           </div>
           <button

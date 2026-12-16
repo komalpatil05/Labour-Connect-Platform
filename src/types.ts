@@ -116,4 +116,6 @@ export interface SessionState {
   role: UserRole;
   userName: string;
   phone: string;
+  email?: string;
+  userId?: string;
 }

@@ -10,7 +10,11 @@ function formatWageSuffix(basis: WageBasis): string {
 }
 
 export function LandingScreen() {
-  const { navigate, jobs, workers } = useLabourConnect();
+  const { navigate, jobs, workers, session, signOut } = useLabourConnect();
+  const dashboardRoute =
+    session.role === 'employer'
+      ? ({ name: 'employer-dashboard' } as const)
+      : ({ name: 'find-jobs' } as const);
   const openJobs = jobs.filter((j) => j.status === 'Open');
   const previewJobs = openJobs.slice(0, 3);
   const activeWorkersCount = workers.filter((w) => w.available && w.accountState === 'Active').length;
@@ -65,20 +69,41 @@ export function LandingScreen() {
           </nav>
 
           <div className="flex items-center gap-gutter-sm shrink-0">
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'auth', mode: 'signin' })}
-              className="px-gutter-md py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors whitespace-nowrap"
-            >
-              Sign in
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'auth', mode: 'register' })}
-              className="px-gutter-md py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap"
-            >
-              Register
-            </button>
+            {session.signedIn ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate(dashboardRoute)}
+                  className="px-gutter-md py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap"
+                >
+                  Dashboard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="px-gutter-md py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors whitespace-nowrap"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate({ name: 'auth', mode: 'signin' })}
+                  className="px-gutter-md py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors whitespace-nowrap"
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate({ name: 'auth', mode: 'register' })}
+                  className="px-gutter-md py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap"
+                >
+                  Register
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>

@@ -7,9 +7,17 @@ import {
   ModerationReport,
   ScreenRoute,
   SessionState,
-  UserRole,
   WorkerProfile,
 } from '../types';
+import {
+  ApiClientError,
+  authApi,
+  AuthSessionTokens,
+  AuthUserSummary,
+  profileApi,
+  ProfileRole,
+  UserProfile,
+} from '../lib/api';
 import {
   INITIAL_APPLICATIONS,
   INITIAL_AUDIT_LOG,
@@ -26,10 +34,50 @@ interface PersistedState {
   notifications: AppNotification[];
   reports: ModerationReport[];
   auditLog: AuditLogEntry[];
-  session: SessionState;
+}
+
+export interface AuthNotice {
+  type: 'info' | 'error' | 'success';
+  message: string;
+}
+
+export interface AuthActionResult {
+  ok: boolean;
+  error?: string;
+  needsEmailConfirmation?: boolean;
+  email?: string;
 }
 
 const STORAGE_KEY = 'labourconnect_state_v1';
+const AUTH_TOKENS_STORAGE_KEY = 'labourconnect_auth_tokens_v1';
+
+function loadAuthTokens(): AuthSessionTokens | null {
+  try {
+    const raw = localStorage.getItem(AUTH_TOKENS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AuthSessionTokens>;
+    if (!parsed.accessToken || !parsed.refreshToken) return null;
+    return {
+      accessToken: parsed.accessToken,
+      refreshToken: parsed.refreshToken,
+      expiresAt: typeof parsed.expiresAt === 'number' ? parsed.expiresAt : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveAuthTokens(tokens: AuthSessionTokens | null) {
+  try {
+    if (!tokens) {
+      localStorage.removeItem(AUTH_TOKENS_STORAGE_KEY);
+    } else {
+      localStorage.setItem(AUTH_TOKENS_STORAGE_KEY, JSON.stringify(tokens));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 function getDefaultState(): PersistedState {
   return {
@@ -39,12 +87,6 @@ function getDefaultState(): PersistedState {
     notifications: INITIAL_NOTIFICATIONS,
     reports: INITIAL_REPORTS,
     auditLog: INITIAL_AUDIT_LOG,
-    session: {
-      signedIn: true,
-      role: 'labourer',
-      userName: 'Ramesh Kulkarni',
-      phone: '+91 98234 56789',
-    },
   };
 }
 
@@ -61,11 +103,60 @@ function loadState(): PersistedState {
       notifications: parsed.notifications ?? defaults.notifications,
       reports: parsed.reports ?? defaults.reports,
       auditLog: parsed.auditLog ?? defaults.auditLog,
-      session: parsed.session ?? defaults.session,
     };
   } catch {
     return getDefaultState();
   }
+}
+
+export function getDashboardRouteForRole(role: ProfileRole): ScreenRoute {
+  return role === 'employer' ? { name: 'employer-dashboard' } : { name: 'find-jobs' };
+}
+
+function isProtectedRouteName(name: ScreenRoute['name']): boolean {
+  return name !== 'landing' && name !== 'auth' && name !== 'admin-console';
+}
+
+function isLabourOnlyRoute(name: ScreenRoute['name']): boolean {
+  return (
+    name === 'find-jobs' ||
+    name === 'job-detail' ||
+    name === 'my-applications' ||
+    name === 'labourer-profile'
+  );
+}
+
+function isEmployerOnlyRoute(name: ScreenRoute['name']): boolean {
+  return (
+    name === 'employer-dashboard' ||
+    name === 'find-workers' ||
+    name === 'applicants' ||
+    name === 'post-job'
+  );
+}
+
+function mapAuthErrorMessage(message: string): string {
+  const lower = message.toLowerCase();
+  if (lower.includes('invalid login credentials')) {
+    return 'Invalid email address or password. Please check your credentials and try again.';
+  }
+  if (lower.includes('email not confirmed')) {
+    return 'Please confirm your email address before signing in. Check your inbox or resend the confirmation email.';
+  }
+  if (
+    lower.includes('already registered') ||
+    lower.includes('already exists') ||
+    lower.includes('user_already_exists')
+  ) {
+    return 'An account with this email address is already registered. Please sign in instead.';
+  }
+  if (lower.includes('email rate limit') || lower.includes('over_email_send_rate_limit')) {
+    return 'Email confirmation rate limit reached on Supabase. Please wait a bit before trying again, or configure custom SMTP / disable email confirmation in Supabase Auth settings.';
+  }
+  if (lower.includes('rate limit') || lower.includes('too many requests')) {
+    return 'Too many attempts. Please wait a moment and try again.';
+  }
+  return message;
 }
 
 function formatDateRange(start: string, end: string): string {
@@ -166,6 +257,11 @@ interface LabourConnectContextValue {
   reports: ModerationReport[];
   auditLog: AuditLogEntry[];
   session: SessionState;
+  authLoading: boolean;
+  authUser: AuthUserSummary | null;
+  profile: UserProfile | null;
+  authNotice: AuthNotice | null;
+  clearAuthNotice: () => void;
   unreadNotificationsCount: number;
   applyToJob: (jobId: string) => boolean;
   withdrawApplication: (appId: string) => void;
@@ -173,7 +269,7 @@ interface LabourConnectContextValue {
   rateCompletedJob: (appId: string, rating: number) => void;
   decideApplicant: (appId: string, decision: 'accepted' | 'rejected') => void;
   confirmEmployerCompletion: (appId: string) => void;
-  saveWorkerProfile: (updates: Partial<WorkerProfile>) => void;
+  saveWorkerProfile: (updates: Partial<WorkerProfile>) => Promise<void>;
   requestAccountDeactivation: () => void;
   saveJobPosting: (
     data: Omit<JobPosting, 'id' | 'code' | 'dateLabel' | 'isEmployerOwned' | 'distanceKm'>,
@@ -186,14 +282,20 @@ interface LabourConnectContextValue {
   resolveReport: (reportId: string, action: 'Resolved' | 'Dismissed') => void;
   toggleUserSuspension: (workerId: string, reason: string) => void;
   toggleJobStatusAdmin: (jobId: string, reason: string) => void;
-  signInOrRegister: (params: {
-    mode: 'signin' | 'register';
-    role: UserRole;
-    name?: string;
-    phone: string;
-  }) => void;
-  switchRoleView: (role: 'labourer' | 'employer') => void;
-  signOut: () => void;
+  signUpWithEmail: (params: {
+    fullName: string;
+    email: string;
+    mobileNumber: string;
+    password: string;
+    confirmPassword: string;
+    role: ProfileRole;
+  }) => Promise<AuthActionResult>;
+  signInWithEmail: (params: {
+    email: string;
+    password: string;
+  }) => Promise<AuthActionResult>;
+  resendConfirmationEmail: (email: string) => Promise<AuthActionResult>;
+  signOut: () => Promise<void>;
 }
 
 const LabourConnectContext = createContext<LabourConnectContextValue | null>(null);
@@ -203,6 +305,11 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
   const [route, setRoute] = useState<ScreenRoute>(() =>
     parseHashToRoute(window.location.hash)
   );
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authTokens, setAuthTokens] = useState<AuthSessionTokens | null>(() => loadAuthTokens());
+  const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [authNotice, setAuthNotice] = useState<AuthNotice | null>(null);
 
   useEffect(() => {
     try {
@@ -231,9 +338,138 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
     }
   };
 
+  useEffect(() => {
+    let active = true;
+
+    const restoreSession = async () => {
+      const stored = loadAuthTokens();
+      if (!stored) {
+        if (active) {
+          setAuthUser(null);
+          setProfile(null);
+          setAuthLoading(false);
+        }
+        return;
+      }
+
+      const nowSeconds = Math.floor(Date.now() / 1000);
+      const isExpiringSoon =
+        stored.expiresAt !== null && stored.expiresAt <= nowSeconds + 30;
+
+      if (!isExpiringSoon) {
+        try {
+          const meData = await authApi.me(stored.accessToken);
+          if (!active) return;
+          setAuthTokens(stored);
+          setAuthUser(meData.user);
+          setProfile(meData.profile);
+          setAuthLoading(false);
+          return;
+        } catch (err) {
+          if (err instanceof ApiClientError && err.status !== 401) {
+            if (active) setAuthLoading(false);
+            return;
+          }
+        }
+      }
+
+      try {
+        const refreshed = await authApi.refresh(stored.refreshToken);
+        if (!active) return;
+        saveAuthTokens(refreshed.session);
+        setAuthTokens(refreshed.session);
+        setAuthUser(refreshed.user);
+        setProfile(refreshed.profile);
+      } catch {
+        if (!active) return;
+        saveAuthTokens(null);
+        setAuthTokens(null);
+        setAuthUser(null);
+        setProfile(null);
+        setAuthNotice({
+          type: 'error',
+          message: 'Your session has expired. Please sign in again.',
+        });
+      } finally {
+        if (active) setAuthLoading(false);
+      }
+    };
+
+    void restoreSession();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    if (!authUser) {
+      if (isProtectedRouteName(route.name)) {
+        setAuthNotice((prev) =>
+          prev ?? {
+            type: 'info',
+            message: 'Please sign in to access your dashboard.',
+          }
+        );
+        navigate({ name: 'auth', mode: 'signin' });
+      }
+      return;
+    }
+
+    if (!profile) return;
+
+    if (route.name === 'auth') {
+      navigate(getDashboardRouteForRole(profile.role));
+      return;
+    }
+
+    if (profile.role === 'labour' && isEmployerOnlyRoute(route.name)) {
+      navigate({ name: 'find-jobs' });
+      return;
+    }
+
+    if (profile.role === 'employer' && isLabourOnlyRoute(route.name)) {
+      navigate({ name: 'employer-dashboard' });
+    }
+  }, [authLoading, authUser, profile, route.name]);
+
+  const session: SessionState = useMemo(() => {
+    if (!authUser || !profile) {
+      return {
+        signedIn: false,
+        role: 'labourer',
+        userName: '',
+        phone: '',
+      };
+    }
+
+    return {
+      signedIn: true,
+      role: profile.role === 'employer' ? 'employer' : 'labourer',
+      userName: profile.full_name || authUser.email || 'User',
+      phone: profile.mobile_number || '',
+      email: profile.email || authUser.email,
+      userId: authUser.id,
+    };
+  }, [authUser, profile]);
+
   const currentWorker = useMemo(() => {
-    return state.workers.find((w) => w.id === 'w-ramesh') ?? state.workers[0];
-  }, [state.workers]);
+    const base = state.workers.find((w) => w.id === 'w-ramesh') ?? state.workers[0];
+    if (profile && profile.role === 'labour') {
+      const parts = profile.full_name.trim().split(/\s+/);
+      const shortName =
+        parts.length > 1 ? `${parts[0]} ${parts[1][0]}.` : parts[0] || base.shortName;
+      return {
+        ...base,
+        name: profile.full_name,
+        shortName,
+        phone: profile.mobile_number || base.phone,
+      };
+    }
+    return base;
+  }, [state.workers, profile]);
 
   const unreadNotificationsCount = useMemo(() => {
     return state.notifications.filter((n) => n.unread).length;
@@ -406,7 +642,7 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
     });
   };
 
-  const saveWorkerProfile = (updates: Partial<WorkerProfile>) => {
+  const saveWorkerProfile = async (updates: Partial<WorkerProfile>) => {
     setState((prev) => {
       const updatedWorkers = prev.workers.map((w) => {
         if (w.id !== 'w-ramesh') return w;
@@ -423,16 +659,33 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
         };
       });
 
-      const ramesh = updatedWorkers.find((w) => w.id === 'w-ramesh');
       return {
         ...prev,
         workers: updatedWorkers,
-        session:
-          prev.session.role === 'labourer' && ramesh
-            ? { ...prev.session, userName: ramesh.name, phone: ramesh.phone }
-            : prev.session,
       };
     });
+
+    if (authTokens && profile && (updates.name !== undefined || updates.phone !== undefined)) {
+      try {
+        const res = await profileApi.update(authTokens.accessToken, {
+          ...(updates.name !== undefined ? { fullName: updates.name.trim() } : {}),
+          ...(updates.phone !== undefined ? { mobileNumber: updates.phone.trim() } : {}),
+        });
+        setProfile(res.profile);
+      } catch (err) {
+        if (err instanceof ApiClientError && err.status === 401) {
+          saveAuthTokens(null);
+          setAuthTokens(null);
+          setAuthUser(null);
+          setProfile(null);
+          setAuthNotice({
+            type: 'error',
+            message: 'Your session has expired. Please sign in again.',
+          });
+          navigate({ name: 'auth', mode: 'signin' });
+        }
+      }
+    }
   };
 
   const requestAccountDeactivation = () => {
@@ -546,7 +799,7 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
         {
           id: `audit-${Date.now()}`,
           timestampUtc: nowUtcString(),
-          actor: prev.session.userName,
+          actor: session.userName || 'User',
           action: `report_submitted (${reportId})`,
           reason: newReport.reason,
         },
@@ -643,71 +896,123 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
     });
   };
 
-  const signInOrRegister = ({
-    mode,
-    role,
-    name,
-    phone,
-  }: {
-    mode: 'signin' | 'register';
-    role: UserRole;
-    name?: string;
-    phone: string;
-  }) => {
-    setState((prev) => {
-      const trimmedName =
-        name?.trim() ||
-        (role === 'employer' ? 'Deshmukh Farms' : currentWorker.name);
+  const clearAuthNotice = () => setAuthNotice(null);
 
-      let nextWorkers = prev.workers;
-      if (role === 'labourer' && mode === 'register' && name?.trim()) {
-        const parts = trimmedName.split(/\s+/);
-        const shortName =
-          parts.length > 1 ? `${parts[0]} ${parts[1][0]}.` : parts[0];
-        nextWorkers = prev.workers.map((w) =>
-          w.id === 'w-ramesh' ? { ...w, name: trimmedName, shortName, phone } : w
-        );
+  const signUpWithEmail = async ({
+    fullName,
+    email,
+    mobileNumber,
+    password,
+    confirmPassword,
+    role,
+  }: {
+    fullName: string;
+    email: string;
+    mobileNumber: string;
+    password: string;
+    confirmPassword: string;
+    role: ProfileRole;
+  }): Promise<AuthActionResult> => {
+    try {
+      const result = await authApi.register({
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        mobileNumber: mobileNumber.trim(),
+        password,
+        confirmPassword,
+        role,
+      });
+
+      if (!result.needsEmailConfirmation && result.session && result.profile) {
+        setAuthNotice(null);
+        saveAuthTokens(result.session);
+        setAuthTokens(result.session);
+        setAuthUser(result.user);
+        setProfile(result.profile);
+        navigate(getDashboardRouteForRole(result.profile.role));
+        return { ok: true, needsEmailConfirmation: false, email: result.email };
       }
 
       return {
-        ...prev,
-        workers: nextWorkers,
-        session: {
-          signedIn: true,
-          role,
-          userName: trimmedName,
-          phone,
-        },
+        ok: true,
+        needsEmailConfirmation: true,
+        email: result.email,
       };
-    });
-
-    if (role === 'labourer') {
-      navigate(mode === 'register' ? { name: 'labourer-profile' } : { name: 'find-jobs' });
-    } else {
-      navigate({ name: 'employer-dashboard' });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? mapAuthErrorMessage(err.message)
+          : 'Unable to register right now.';
+      return { ok: false, error: msg };
     }
   };
 
-  const switchRoleView = (role: 'labourer' | 'employer') => {
-    setState((prev) => ({
-      ...prev,
-      session: {
-        ...prev.session,
-        role,
-        userName: role === 'employer' ? 'Deshmukh Farms' : currentWorker.name,
-      },
-    }));
-    navigate(role === 'employer' ? { name: 'employer-dashboard' } : { name: 'find-jobs' });
+  const signInWithEmail = async ({
+    email,
+    password,
+  }: {
+    email: string;
+    password: string;
+  }): Promise<AuthActionResult> => {
+    const normalizedEmail = email.trim().toLowerCase();
+    try {
+      const result = await authApi.login({
+        email: normalizedEmail,
+        password,
+      });
+
+      setAuthNotice(null);
+      saveAuthTokens(result.session);
+      setAuthTokens(result.session);
+      setAuthUser(result.user);
+      setProfile(result.profile);
+      navigate(getDashboardRouteForRole(result.profile.role));
+      return { ok: true, email: normalizedEmail };
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        return {
+          ok: false,
+          error: mapAuthErrorMessage(err.message),
+          needsEmailConfirmation: err.code === 'EMAIL_NOT_CONFIRMED',
+          email: normalizedEmail,
+        };
+      }
+      return {
+        ok: false,
+        error: 'Unable to establish an authenticated session.',
+      };
+    }
   };
 
-  const signOut = () => {
-    setState((prev) => ({
-      ...prev,
-      session: {
-        ...prev.session,
-        signedIn: false,
-      },
-    }));
+  const resendConfirmationEmail = async (email: string): Promise<AuthActionResult> => {
+    const normalizedEmail = email.trim().toLowerCase();
+    try {
+      await authApi.resendConfirmation(normalizedEmail);
+      return { ok: true, email: normalizedEmail };
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? mapAuthErrorMessage(err.message)
+          : 'Unable to resend confirmation email right now.';
+      return { ok: false, error: msg };
+    }
+  };
+
+  const signOut = async () => {
+    const token = authTokens?.accessToken ?? null;
+    try {
+      await authApi.logout(token);
+    } catch {
+      // Clear local session state even if server logout fails or token expired
+    }
+    saveAuthTokens(null);
+    setAuthTokens(null);
+    setAuthUser(null);
+    setProfile(null);
+    setAuthNotice({
+      type: 'success',
+      message: 'You have been signed out successfully.',
+    });
     navigate({ name: 'auth', mode: 'signin' });
   };
 
@@ -723,7 +1028,12 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
         notifications: state.notifications,
         reports: state.reports,
         auditLog: state.auditLog,
-        session: state.session,
+        session,
+        authLoading,
+        authUser,
+        profile,
+        authNotice,
+        clearAuthNotice,
         unreadNotificationsCount,
         applyToJob,
         withdrawApplication,
@@ -741,8 +1051,9 @@ export function LabourConnectProvider({ children }: { children: React.ReactNode 
         resolveReport,
         toggleUserSuspension,
         toggleJobStatusAdmin,
-        signInOrRegister,
-        switchRoleView,
+        signUpWithEmail,
+        signInWithEmail,
+        resendConfirmationEmail,
         signOut,
       }}
     >

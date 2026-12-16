@@ -10,7 +10,7 @@ export function LabourerHeader({
     navigate,
     currentWorker,
     unreadNotificationsCount,
-    switchRoleView,
+    signOut,
   } = useLabourConnect();
 
   const linkClass = (tab: typeof activeTab) =>
@@ -92,17 +92,6 @@ export function LabourerHeader({
 
           <button
             type="button"
-            onClick={() => switchRoleView('employer')}
-            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap shrink-0 transition-colors"
-          >
-            <span className="material-symbols-outlined text-label-lg" aria-hidden="true">
-              swap_horiz
-            </span>
-            <span>Employer view</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => navigate({ name: 'labourer-profile' })}
             className="flex items-center gap-gutter-xs pl-2 shrink-0"
           >
@@ -115,6 +104,17 @@ export function LabourerHeader({
             <span className="hidden lg:inline font-label text-label-md text-light-on-surface whitespace-nowrap">
               {currentWorker.shortName}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap shrink-0 transition-colors"
+          >
+            <span className="material-symbols-outlined text-label-lg" aria-hidden="true">
+              logout
+            </span>
+            <span>Sign out</span>
           </button>
         </div>
       </div>
@@ -147,10 +147,10 @@ export function LabourerHeader({
         </button>
         <button
           type="button"
-          onClick={() => switchRoleView('employer')}
-          className="font-label text-label-md text-light-secondary pb-2 whitespace-nowrap shrink-0 sm:hidden"
+          onClick={() => void signOut()}
+          className="font-label text-label-md text-light-primary pb-2 whitespace-nowrap shrink-0 sm:hidden"
         >
-          Employer view
+          Sign out
         </button>
       </nav>
     </header>
@@ -162,7 +162,7 @@ export function EmployerHeader({
 }: {
   activeTab: 'employer-dashboard' | 'find-workers' | 'applicants';
 }) {
-  const { navigate, unreadNotificationsCount, switchRoleView } = useLabourConnect();
+  const { navigate, unreadNotificationsCount, session, signOut } = useLabourConnect();
 
   const linkClass = (tab: typeof activeTab) =>
     tab === activeTab
@@ -252,15 +252,21 @@ export function EmployerHeader({
             )}
           </button>
 
+          {session.userName && (
+            <span className="hidden lg:inline font-label text-label-md text-light-on-surface whitespace-nowrap pl-1">
+              {session.userName}
+            </span>
+          )}
+
           <button
             type="button"
-            onClick={() => switchRoleView('labourer')}
+            onClick={() => void signOut()}
             className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap shrink-0 transition-colors"
           >
             <span className="material-symbols-outlined text-label-lg" aria-hidden="true">
-              swap_horiz
+              logout
             </span>
-            <span>Labourer view</span>
+            <span>Sign out</span>
           </button>
         </div>
       </div>
@@ -293,10 +299,10 @@ export function EmployerHeader({
         </button>
         <button
           type="button"
-          onClick={() => switchRoleView('labourer')}
+          onClick={() => void signOut()}
           className="font-label text-label-md text-light-primary pb-2 whitespace-nowrap shrink-0 sm:hidden"
         >
-          Labourer view
+          Sign out
         </button>
       </nav>
     </header>

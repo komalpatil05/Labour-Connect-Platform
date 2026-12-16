@@ -13,7 +13,54 @@ import { NotificationsScreen } from './screens/NotificationsScreen';
 import { AdminConsoleScreen } from './screens/AdminConsoleScreen';
 
 function ScreenRouter() {
-  const { route } = useLabourConnect();
+  const { route, authLoading, session, profile } = useLabourConnect();
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-light-surface text-light-on-surface">
+        <div className="flex flex-col items-center gap-gutter-sm">
+          <div
+            className="w-9 h-9 rounded-full border-3 border-light-outline-variant border-t-light-primary animate-spin"
+            aria-hidden="true"
+          />
+          <p className="font-label text-label-lg text-light-on-surface-variant">
+            Checking session...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const isProtectedRoute =
+    route.name !== 'landing' && route.name !== 'auth' && route.name !== 'admin-console';
+
+  if (isProtectedRoute && !session.signedIn) {
+    return <SignInRegisterScreen initialMode="signin" />;
+  }
+
+  if (route.name === 'auth' && session.signedIn && profile) {
+    return profile.role === 'employer' ? <EmployerDashboardScreen /> : <FindJobsScreen />;
+  }
+
+  if (session.signedIn && profile) {
+    const isEmployerRoute =
+      route.name === 'employer-dashboard' ||
+      route.name === 'find-workers' ||
+      route.name === 'applicants' ||
+      route.name === 'post-job';
+    const isLabourRoute =
+      route.name === 'find-jobs' ||
+      route.name === 'job-detail' ||
+      route.name === 'my-applications' ||
+      route.name === 'labourer-profile';
+
+    if (profile.role === 'labour' && isEmployerRoute) {
+      return <FindJobsScreen />;
+    }
+    if (profile.role === 'employer' && isLabourRoute) {
+      return <EmployerDashboardScreen />;
+    }
+  }
 
   switch (route.name) {
     case 'landing':

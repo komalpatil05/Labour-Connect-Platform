@@ -7,6 +7,7 @@ export function NotificationsScreen() {
     navigate,
     markNotificationRead,
     markAllNotificationsRead,
+    signOut,
   } = useLabourConnect();
 
   const backRoute =
@@ -29,19 +30,29 @@ export function NotificationsScreen() {
           </button>
 
           <div className="flex items-center gap-gutter-md">
+            {session.role === 'employer' ? (
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'employer-dashboard' })}
+                className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
+              >
+                Employer dashboard
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'my-applications' })}
+                className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
+              >
+                My applications
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => navigate({ name: 'my-applications' })}
-              className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
+              onClick={() => void signOut()}
+              className="font-label text-label-md text-light-primary hover:underline"
             >
-              My applications
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'employer-dashboard' })}
-              className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary"
-            >
-              Employer dashboard
+              Sign out
             </button>
           </div>
         </div>

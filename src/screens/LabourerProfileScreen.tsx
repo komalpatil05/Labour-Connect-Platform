@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LabourerHeader } from '../components/AppHeaders';
 import { SafeImage } from '../components/SafeImage';
 import { CONTROLLED_SKILLS } from '../data/seedData';
@@ -18,6 +18,11 @@ export function LabourerProfileScreen() {
   const [selectedSkills, setSelectedSkills] = useState<string[]>(currentWorker.skills);
   const [savedNotice, setSavedNotice] = useState(false);
   const [deactConfirmOpen, setDeactConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    setName(currentWorker.name);
+    setPhone(currentWorker.phone);
+  }, [currentWorker.name, currentWorker.phone]);
 
   const toggleSkill = (skill: string) => {
     setSavedNotice(false);
