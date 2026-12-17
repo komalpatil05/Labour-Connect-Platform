@@ -65,9 +65,15 @@ export class ApiClientError extends Error {
   }
 }
 
-export const API_BASE_URL = (
+const rawApiBaseUrl = (
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api'
-).replace(/\/+$/, '');
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+export const API_BASE_URL = rawApiBaseUrl.endsWith('/api')
+  ? rawApiBaseUrl
+  : `${rawApiBaseUrl}/api`;
 
 async function apiRequest<T>(
   path: string,
@@ -95,11 +101,19 @@ async function apiRequest<T>(
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiClientError(
-      0,
-      'Unable to reach the LabourConnect API server. Please ensure labour_connect_api is running.',
-      'NETWORK_ERROR'
-    );
+    const isRemoteHost =
+      typeof window !== 'undefined' &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1';
+    const pointsToLocalhost =
+      API_BASE_URL.includes('://localhost') || API_BASE_URL.includes('://127.0.0.1');
+
+    const message =
+      isRemoteHost && pointsToLocalhost
+        ? 'API base URL is not configured for production (still pointing to localhost). Set VITE_API_BASE_URL in Vercel and redeploy.'
+        : 'Unable to reach the LabourConnect API server. Please ensure the backend service is running and CORS allows this origin.';
+
+    throw new ApiClientError(0, message, 'NETWORK_ERROR');
   }
 
   let payload: ApiEnvelope<T> | null = null;
